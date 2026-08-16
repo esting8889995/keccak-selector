@@ -1,0 +1,13 @@
+[package]
+name = "keccak-selector"
+version = "0.1.0"
+edition = "2021"
+authors = ["Mason Bennett"]
+description = "Compute EVM function selectors from signatures with a local Keccak-256 implementation."
+license = "MIT"
+
+[[bin]]
+name = "selector"
+path = "src/main.rs"
+
+[dependencies]
