@@ -104,3 +104,32 @@ fn keccak_f(state: &mut [u64; 25]) {
         state[0] ^= ROUND_CONSTANTS[round];
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::keccak256;
+
+    fn hex(bytes: &[u8]) -> String {
+        let mut out = String::with_capacity(bytes.len() * 2);
+        for byte in bytes {
+            out.push_str(&format!("{:02x}", byte));
+        }
+        out
+    }
+
+    #[test]
+    fn empty_input_matches_known_digest() {
+        assert_eq!(
+            hex(&keccak256(b"")),
+            "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+        );
+    }
+
+    #[test]
+    fn abc_matches_known_digest() {
+        assert_eq!(
+            hex(&keccak256(b"abc")),
+            "4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45"
+        );
+    }
+}
